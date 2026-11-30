@@ -40,7 +40,22 @@ body.windows-guide .ecra-fab { position: static; display: block; width: max-cont
 <div class="row"><div class="col-lg-10">
 <div class="alert alert-info" role="note"><strong>Prima di iniziare.</strong> Serve EditRemote Android e EditRemote Windows. Usa lo stesso account tecnico (la stessa email) in entrambe le app. Una licenza Windows consente una sola installazione attiva.</div>
 
+<div id="download-windows" class="card border-primary mb-4">
+<div class="card-body">
+<h2 class="h4 card-title">EditRemote per Windows</h2>
+<p>Scarica l'app per Windows 10 o 11 a 64 bit. Prima di installarla, segui la <a href="#installazione-windows">procedura per il certificato e l'installazione</a>.</p>
+<div class="d-flex flex-wrap gap-2 align-items-center">
+<a id="editremote-windows-download" class="btn btn-secondary btn-lg disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-download me-1"></i>Scaricalo da qui</a>
+<a id="editremote-windows-certificate" class="btn btn-outline-primary disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-file-earmark-lock me-1"></i>Scarica certificato</a>
+<a id="editremote-windows-checksum" class="btn btn-outline-secondary disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-shield-check me-1"></i>SHA-256</a>
+</div>
+<p id="editremote-windows-status" class="small text-muted mt-2" role="status">Download non disponibile.</p>
+</div>
+</div>
+<div class="alert alert-warning" role="alert"><strong>Licenze Windows:</strong> al momento l'acquisto e l'attivazione generali non sono disponibili. Non effettuare un acquisto finché il servizio non sarà attivato. La disponibilità del download non significa che la licenza sia acquistabile.</div>
+
 <h2 class="h4">1. Acquista la licenza in EditRemote Android</h2>
+<p>Segui questi passaggi quando le vendite Windows saranno disponibili.</p>
 <ol>
 <li>Apri <strong>Abbonamento App</strong> e seleziona la scheda <strong>EditRemote Windows</strong>.</li>
 <li>Inserisci l’email dell’account tecnico che userai su Windows e premi <strong>Accedi con email</strong>.</li>
@@ -60,9 +75,46 @@ body.windows-guide .ecra-fab { position: static; display: block; width: max-cont
 
 <div class="alert alert-warning" role="alert"><strong>Non ripetere l’acquisto.</strong> Se Google Play conferma il pagamento ma EditRemote non registra subito la licenza, riapri la scheda Windows e usa <strong>Riprendi emissione licenza Windows</strong>. Non avviare un secondo checkout.</div>
 
-<h2 class="h4 mt-4">2. Attiva EditRemote Windows</h2>
+<h2 id="installazione-windows" class="h4 mt-4">2. Installa EditRemote sul PC</h2>
+<p>Questa procedura serve per un PC con <strong>Windows 10 o 11 a 64 bit</strong> e richiede un account amministratore. Se il PC è aziendale e non conosci la password amministratore, chiedi al tecnico informatico.</p>
+<div class="alert alert-warning" role="alert">
+<strong>Importante per la sicurezza.</strong> Il certificato è autofirmato: non è verificato da un'autorità esterna. Installandolo autorizzi il PC a considerare attendibili anche altri programmi firmati con la stessa chiave, per tutti gli utenti del PC. Se non sei sicuro della provenienza, fermati e contatta l'assistenza attraverso un recapito già conosciuto. Non installare certificati ricevuti da altri.
+</div>
+<h3 class="h5">A. Scarica i due file</h3>
 <ol>
-<li>Quando il pulsante di download è attivo, scarica e installa il pacchetto Windows x64 firmato, poi avvia EditRemote. Se non è disponibile, il pacchetto ufficiale non è ancora pubblicato: non usare versioni di collaudo.</li>
+<li>All'inizio di questa pagina, nella sezione <a href="#download-windows">EditRemote per Windows</a>, premi <strong>Scarica certificato</strong> e poi <strong>Scaricalo da qui</strong>. Se i pulsanti non sono attivi, il pacchetto ufficiale non è disponibile.</li>
+<li>Apri la cartella <strong>Download</strong> del PC. Devi trovare <strong>EditRemote-certificato.cer</strong> e <strong>EditRemote-Windows-x64.msix</strong>. Se il browser segnala un problema o modifica il nome del file, fermati e chiedi assistenza.</li>
+</ol>
+<h3 class="h5">B. Controlla il certificato</h3>
+<ol>
+<li>Nella cartella <strong>Download</strong>, fai clic sulla barra in alto dove compare il percorso della cartella.</li>
+<li>Scrivi <strong>powershell</strong> e premi <strong>Invio</strong>. Si apre una finestra di testo: non serve avviarla come amministratore.</li>
+<li>Copia questa riga nella finestra e premi <strong>Invio</strong>:
+<pre class="p-2 bg-light border"><code>Get-FileHash -Algorithm SHA256 ".\EditRemote-certificato.cer"</code></pre></li>
+<li>Confronta il valore indicato dopo <strong>Hash</strong> con questo, senza spazi:
+<div class="p-2 bg-light border text-break"><code>93625B6B6EC83B8C85158E294D51EA9C17BC34781D84CA145CDD91AE7B478376</code></div></li>
+<li>Se il valore è diverso, compare un errore o hai dubbi, <strong>non installare nulla</strong> e contatta l'assistenza. Se coincide, chiudi la finestra.</li>
+</ol>
+<p>Il confronto rileva differenze nel file, ma da solo non prova l'identità di chi lo ha pubblicato. Per sicurezza, verifica anche l'impronta con l'assistenza usando un recapito già noto, non un recapito ricevuto insieme al file.</p>
+<h3 class="h5">C. Installa il certificato pubblico</h3>
+<ol>
+<li>Nella cartella <strong>Download</strong>, fai doppio clic su <strong>EditRemote-certificato.cer</strong>.</li>
+<li>Nella finestra del certificato premi <strong>Installa certificato</strong>.</li>
+<li>Scegli <strong>Computer locale</strong>, non «Utente corrente», e premi <strong>Avanti</strong>. Se Windows chiede l'autorizzazione, conferma solo dopo il controllo al punto B; potrebbe chiedere la password amministratore.</li>
+<li>Seleziona <strong>Colloca tutti i certificati nel seguente archivio</strong>, poi premi <strong>Sfoglia</strong>.</li>
+<li>Scegli <strong>Persone attendibili</strong>, premi <strong>OK</strong>, poi <strong>Avanti</strong> e <strong>Fine</strong>. Non scegliere «Autorità di certificazione radice attendibili».</li>
+<li>Attendi il messaggio che conferma l'importazione. Se non compare o viene segnalato un errore, fermati e contatta l'assistenza.</li>
+</ol>
+<h3 class="h5">D. Installa l'app</h3>
+<ol>
+<li>Nella cartella <strong>Download</strong>, fai doppio clic su <strong>EditRemote-Windows-x64.msix</strong>.</li>
+<li>Nella finestra di installazione controlla che l'app sia <strong>EditRemote</strong> e il publisher sia <strong>RDB ECR Solutions</strong>, quindi premi <strong>Installa</strong>.</li>
+<li>Al termine apri <strong>EditRemote</strong> dal menu Start. Se Windows segnala una firma non attendibile, un errore o un avviso di sicurezza, non ignorarlo: fermati e contatta l'assistenza. Se non si apre la finestra di installazione, il tecnico può verificare <strong>Programma di installazione app</strong> di Windows.</li>
+</ol>
+<p>Per un aggiornamento scarica la nuova versione ufficiale e installala senza disinstallare prima l'app: la disinstallazione con rimozione dei dati può richiedere assistenza per riassociare la licenza. Se il certificato cambia, non installare il nuovo certificato senza prima verificarlo con l'assistenza.</p>
+
+<h2 class="h4 mt-4">3. Attiva EditRemote Windows</h2>
+<ol>
 <li>Apri <strong>Abbonamento App</strong> e seleziona <strong>Licenza Windows</strong>.</li>
 <li>Premi <strong>Attiva licenza</strong> e inserisci la stessa email verificata in Android.</li>
 <li>Richiedi e inserisci il nuovo OTP ricevuto via email nella finestra Windows, quindi premi <strong>Conferma</strong>. È un codice distinto da quello usato in Android: inseriscilo direttamente nell’app e non condividerlo.</li>
@@ -77,7 +129,7 @@ body.windows-guide .ecra-fab { position: static; display: block; width: max-cont
 <figcaption class="figure-caption mt-2">L’attivazione è completata quando compare “Licenza attiva su questo PC”.</figcaption>
 </figure>
 
-<h2 class="h4 mt-4">3. Usa il PC offline</h2>
+<h2 class="h4 mt-4">4. Usa il PC offline</h2>
 <p>Windows conserva una lease firmata che consente l’uso offline per un periodo limitato. Quando l’app propone di rinnovarla, <strong>Sì</strong> la aggiorna tramite Internet; <strong>No</strong> non annulla l’acquisto e lascia valida la lease corrente fino alla sua scadenza. Il rinnovo della lease non è un nuovo pagamento.</p>
 <p>Un aggiornamento in-place sullo stesso PC e con lo stesso profilo Windows conserva l’identità dell’installazione. Una disinstallazione con rimozione dei dati può invece creare una nuova identità: se compare “La licenza è ancora associata a un’altra installazione”, non acquistare di nuovo e contatta l’assistenza per il trasferimento.</p>
 
@@ -88,13 +140,6 @@ body.windows-guide .ecra-fab { position: static; display: block; width: max-cont
 <figcaption class="figure-caption mt-2">La scheda Segnalazioni consente di inviare il problema e i log recenti all’assistenza.</figcaption>
 </figure>
 
-<h2 class="h4 mt-4">Download</h2>
-<p>Il download ufficiale x64 e il checksum SHA-256 saranno attivi quando il pacchetto di produzione sarà pubblicato. Non installare pacchetti di collaudo o staging.</p>
-<div class="d-flex flex-wrap gap-2 align-items-center">
-<a id="editremote-windows-download" class="btn btn-secondary disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-download me-1"></i>Scarica EditRemote Windows</a>
-<a id="editremote-windows-checksum" class="btn btn-outline-secondary disabled" aria-disabled="true" tabindex="-1"><i class="bi bi-shield-check me-1"></i>SHA-256</a>
-</div>
-<p id="editremote-windows-status" class="small text-muted mt-2" role="status">Download non disponibile.</p>
 </div></div>
 </section>
 </main>
@@ -103,6 +148,7 @@ body.windows-guide .ecra-fab { position: static; display: block; width: max-cont
 <script>
 (() => {
   const root = "assets/windows/editremote/";
+  const certificate = document.getElementById("editremote-windows-certificate");
   const download = document.getElementById("editremote-windows-download");
   const checksum = document.getElementById("editremote-windows-checksum");
   const status = document.getElementById("editremote-windows-status");
@@ -116,6 +162,14 @@ body.windows-guide .ecra-fab { position: static; display: block; width: max-cont
     const packagePath = root + release.file;
     const packageResponse = await fetch(packagePath, { method: "HEAD", cache: "no-store" });
     if (!packageResponse.ok) throw new Error("package unavailable");
+    const certificatePath = root + "EditRemote-certificato.cer";
+    const certificateResponse = await fetch(certificatePath, { method: "HEAD", cache: "no-store" });
+    if (!certificateResponse.ok) throw new Error("certificate unavailable");
+    certificate.href = certificatePath;
+    certificate.download = "EditRemote-certificato.cer";
+    certificate.classList.remove("disabled");
+    certificate.removeAttribute("aria-disabled");
+    certificate.removeAttribute("tabindex");
     download.href = packagePath;
     download.download = release.file;
     download.classList.remove("disabled", "btn-secondary");
